@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "butik-erp",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "containers": [
+    {
+      "class_name": "Backend",
+      // Önce backend'de `mvn -DskipTests package` çalıştırılmalı (Dockerfile hazır jar'ı kopyalar).
+      "image": "../backend/Dockerfile",
+      "image_build_context": "../backend",
+      "instance_type": "standard-1",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "BACKEND", "class_name": "Backend" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }],
+  "vars": {
+    // Harici bir backend kullanılacaksa adresi (ör. https://api.ornek.com); boşsa container kullanılır.
+    "BACKEND_URL": "",
+    "BUTIK_CORS_ORIGINS": "https://butik-erp.furkanulutas054.workers.dev"
+  },
+  // BUTIK_JWT_SECRET: `wrangler secret put BUTIK_JWT_SECRET` ile verilir.
+  "observability": { "enabled": true }
+}

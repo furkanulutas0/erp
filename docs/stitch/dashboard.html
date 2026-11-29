@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"warning":"#D97706","primary":"#004ac6","inverse-surface":"#2d3133","on-surface":"#191c1e","tertiary-fixed":"#d3e4fe","inverse-primary":"#b4c5ff","error":"#ba1a1a","on-background":"#191c1e","primary-container":"#2563eb","success-soft":"#F0FDF4","inverse-on-surface":"#eff1f3","secondary-fixed":"#dae2fd","on-primary-container":"#eeefff","on-tertiary-container":"#e9f0ff","on-tertiary":"#ffffff","info":"#0284C7","surface":"#FFFFFF","success":"#16A34A","on-secondary-fixed-variant":"#3f465c","surface-container-low":"#f2f4f6","primary-fixed":"#dbe1ff","on-secondary-container":"#5c647a","surface-tint":"#0053db","text-muted":"#94A3B8","surface-variant":"#e0e3e5","border":"#E2E8F0","surface-bright":"#f7f9fb","secondary-fixed-dim":"#bec6e0","on-primary":"#ffffff","tertiary-container":"#5e6e85","outline-variant":"#c3c6d7","surface-dim":"#d8dadc","on-error-container":"#93000a","text-secondary":"#64748B","danger-soft":"#FEF2F2","error-container":"#ffdad6","on-primary-fixed-variant":"#003ea8","background":"#f7f9fb","text-primary":"#0F172A","on-tertiary-fixed-variant":"#38485d","outline":"#737686","surface-secondary":"#F1F5F9","on-secondary":"#ffffff","on-tertiary-fixed":"#0b1c30","secondary-container":"#dae2fd","warning-soft":"#FFFBEB","surface-container-high":"#e6e8ea","secondary":"#565e74","tertiary-fixed-dim":"#b7c8e1","on-error":"#ffffff","primary-soft":"#EFF6FF","tertiary":"#46566c","on-primary-fixed":"#00174b","surface-container":"#eceef0","primary-fixed-dim":"#b4c5ff","surface-container-highest":"#e0e3e5","danger":"#DC2626","on-secondary-fixed":"#131b2e","surface-container-lowest":"#ffffff","on-surface-variant":"#434655","primary-hover":"#1D4ED8"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xs":"0.25rem","space-sm":"0.5rem","margin-tablet":"1.5rem","margin-desktop":"2rem","margin":"1rem","gutter":"1rem","space-xl":"2rem","space-md":"1rem","space-lg":"1.5rem","gutter-desktop":"1.5rem"},fontFamily:{"body-table":["Inter"],"headline-page":["Inter"],"display-kpi-mobile":["Inter"],"caption-muted":["Inter"],"title-card":["Inter"],"body-strong":["Inter"],"body-table-numeric":["Inter"],"body-default":["Inter"],"display-kpi":["Inter"],"headline-page-mobile":["Inter"],"headline-section":["Inter"],"label-default":["Inter"]},fontSize:{"body-table":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-page":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-kpi-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"caption-muted":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"400"}],"title-card":["15px",{"lineHeight":"20px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-strong":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"body-table-numeric":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"body-default":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"display-kpi":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-page-mobile":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-section":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-default":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-default text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-[248px] bg-surface border-r border-border z-50 flex flex-col justify-between select-none"><div class="flex flex-col h-[calc(100vh-80px)]"><div class="p-4 border-b border-border"><div class="flex items-center gap-3"><img alt="Butik Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC5KejgsQFLjVCIvgW2wTQd2qxBelhMWJA7g-JScc6SsjwgCb-4J7QTc1XWdNy41bEp0nQQq3ziXQz7l4SVTVAg0X_oB9fSkxQ9eOXYuR9nXL8DrVXxWZ0m4xNlUfz8PPYPJut2URjRJ0te90u0otueQdKxDRnUVIdyJk1lNBb3T7qvCd_TO584ASr0wPXIjyy9X_AsOMY22ybWoPgm_ebIku2gsbGjMBzmWfUnkZYD"/><div class="flex flex-col min-w-0 flex-1"><span class="font-body-strong text-body-strong text-text-primary truncate leading-tight">Moda Butik</span><div class="flex items-center gap-1 cursor-pointer group mt-0.5"><span class="font-caption-muted text-caption-muted text-text-secondary truncate group-hover:text-primary transition-colors">Nişantaşı Şubesi</span><span class="material-symbols-outlined text-[14px] text-text-muted group-hover:text-primary transition-colors">expand_more</span></div></div></div></div><nav class="flex-1 overflow-y-auto px-3 py-3 space-y-4" data-active-classes="bg-primary-soft text-primary font-body-strong font-semibold border-l-2 border-primary"><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">GENEL</div><a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg transition-colors bg-primary-soft text-primary font-body-strong font-semibold border-l-2 border-primary" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a></div><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">SATIŞ</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="satis-yap-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span>Satış Yap (POS)</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="satis-gecmisi" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Satış Geçmişi</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="iadeler" href="#"><span class="material-symbols-outlined text-[18px]">assignment_return</span><span>İadeler</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="online-siparisler" href="#"><span class="material-symbols-outlined text-[18px]">shopping_bag</span><span>Online Siparişler</span></a></div><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">ÜRÜN YÖNETİMİ</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="urunler" href="#"><span class="material-symbols-outlined text-[18px]">checkroom</span><span>Ürünler</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="kategoriler" href="#"><span class="material-symbols-outlined text-[18px]">category</span><span>Kategoriler</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="stok-yonetimi" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Stok Yönetimi</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="stok-hareketleri" href="#"><span class="material-symbols-outlined text-[18px]">swap_horiz</span><span>Stok Hareketleri</span></a></div><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">SATIN ALMA</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="tedarikciler" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Tedarikçiler</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="satin-alma" href="#"><span class="material-symbols-outlined text-[18px]">shopping_cart</span><span>Satın Alma</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="mal-kabul" href="#"><span class="material-symbols-outlined text-[18px]">move_to_inbox</span><span>Mal Kabul</span></a></div><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">MÜŞTERİLER</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="musteriler" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span>Müşteriler</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="sadakat-programi" href="#"><span class="material-symbols-outlined text-[18px]">stars</span><span>Sadakat Programı</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="hediye-cekleri" href="#"><span class="material-symbols-outlined text-[18px]">redeem</span><span>Hediye Çekleri</span></a></div><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">FİNANS</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="finans-ozeti" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span>Finans Özeti</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="kasa" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Kasa</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="banka-pos" href="#"><span class="material-symbols-outlined text-[18px]">credit_card</span><span>Banka & POS</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="cari-hesaplar" href="#"><span class="material-symbols-outlined text-[18px]">contacts</span><span>Cari Hesaplar</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="giderler" href="#"><span class="material-symbols-outlined text-[18px]">trending_down</span><span>Giderler</span></a></div><div class="space-y-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">RAPORLAR</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="satis-raporlari" href="#"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Satış Raporları</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="stok-raporlari" href="#"><span class="material-symbols-outlined text-[18px]">pie_chart</span><span>Stok Raporları</span></a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="karlilik" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Kârlılık</span></a></div><div class="space-y-1 pt-1"><div class="px-2 py-1 font-label-default text-label-default text-text-muted font-semibold uppercase tracking-wider">SİSTEM</div><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-body-table font-body-table text-text-secondary hover:bg-surface-secondary hover:text-text-primary transition-colors" data-path="ayarlar" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Ayarlar</span></a></div></nav></div><div class="h-20 border-t border-border px-3.5 flex items-center justify-between bg-surface"><div class="flex items-center gap-2.5 min-w-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbdRcJ1r9Nc7dUzjJbQI984e9ephQLMSZCpdLUk6KpxI6aIg7EiKEPdrTDpkp7qGa42egYvOUEafcqW5j75kohJF0j4mZ4q330iaYXAWJq1R0sokq3swUQsjz6iFc9vMF1aoWsNQZTYl8DDb2ZiJ7F5b9dZx4rjyrKUXl5i0rEBtsBLoCQMyWYwvnPZQ6ExVRhBKKt4b4AET35-NjFBE0oSi1YlZdxTiMkyBKXnD0"/><div class="flex flex-col min-w-0"><span class="font-body-strong text-body-table text-text-primary truncate">Furkan Yılmaz</span><span class="font-caption-muted text-caption-muted text-text-secondary truncate">Mağaza Müdürü / Butik Sahibi</span></div></div><div class="flex items-center gap-0.5 shrink-0"><button class="w-7 h-7 flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-secondary rounded transition-colors" title="Bildirimler" type="button"><span class="material-symbols-outlined text-[18px]">notifications</span></button><button class="w-7 h-7 flex items-center justify-center text-text-secondary hover:text-danger hover:bg-danger-soft rounded transition-colors" title="Çıkış Yap" type="button"><span class="material-symbols-outlined text-[18px]">logout</span></button></div></div></aside><div class="pl-[248px]"><header class="fixed top-0 left-[248px] right-0 h-16 bg-surface border-b border-border z-40 flex items-center justify-between px-6"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="flex items-center gap-1.5 font-label-default text-label-default text-text-secondary shrink-0"><span class="hover:text-text-primary cursor-pointer transition-colors">Moda Butik</span><span class="material-symbols-outlined text-[14px] text-text-muted">chevron_right</span><span class="font-body-strong text-text-primary">Yönetim</span></div><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">search</span><input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-secondary border border-border text-body-table font-body-table text-text-primary placeholder:text-text-muted focus:outline-none focus:border-primary focus:bg-surface transition-all" placeholder="Ürün, SKU, barkod, müşteri veya satış ara... / Cmd+K" type="text"/></div></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft border border-green-200"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span><span class="font-label-default text-label-default text-success font-medium">Online • Kasa Açık</span></div><button class="h-10 px-3.5 bg-primary hover:bg-primary-hover text-on-primary font-body-strong text-body-strong rounded-lg flex items-center gap-1.5 shadow-sm transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>Yeni İşlem</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button><div class="h-6 w-px bg-border mx-1"></div><div class="relative"><button class="w-10 h-10 flex items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-secondary transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span></button></div><div class="flex items-center pl-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-border cursor-pointer hover:ring-primary transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbdRcJ1r9Nc7dUzjJbQI984e9ephQLMSZCpdLUk6KpxI6aIg7EiKEPdrTDpkp7qGa42egYvOUEafcqW5j75kohJF0j4mZ4q330iaYXAWJq1R0sokq3swUQsjz6iFc9vMF1aoWsNQZTYl8DDb2ZiJ7F5b9dZx4rjyrKUXl5i0rEBtsBLoCQMyWYwvnPZQ6ExVRhBKKt4b4AET35-NjFBE0oSi1YlZdxTiMkyBKXnD0"/></div></div></header><main class="relative pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto w-full">
+<!-- Top Action / Greeting Header -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-page text-headline-page text-text-primary tracking-tight">Günaydın, Furkan</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary-soft text-primary">Canlı Veri</span>
+</div>
+<p class="font-body-default text-body-default text-text-secondary mt-1">İşletmenizin bugünkü durumuna genel bakış ve operasyonel özet.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Date Filter Dropdown -->
+<button class="h-10 px-3.5 bg-surface text-text-primary rounded-lg shadow-sm hover:bg-surface-secondary flex items-center gap-2 text-body-table font-body-strong transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">calendar_today</span>
+<span>Bugün, 28 Kasım 2026</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">expand_more</span>
+</button>
+<!-- Store Selector Filter -->
+<button class="h-10 px-3.5 bg-surface text-text-primary rounded-lg shadow-sm hover:bg-surface-secondary flex items-center gap-2 text-body-table font-body-strong transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">storefront</span>
+<span>Nişantaşı Şubesi</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">expand_more</span>
+</button>
+<!-- View Reports Action -->
+<button class="h-10 px-4 bg-surface text-text-primary rounded-lg shadow-sm hover:bg-surface-secondary flex items-center gap-2 text-body-table font-body-strong transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">query_stats</span>
+<span>Raporları Görüntüle</span>
+</button>
+</div>
+</div>
+<!-- 4 Primary KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="bg-surface p-5 rounded-xl shadow-sm flex flex-col justify-between hover:shadow transition-shadow">
+<div class="flex items-start justify-between">
+<span class="font-label-default text-label-default text-text-secondary font-medium tracking-wide">BUGÜNKÜ SATIŞ</span>
+<div class="w-8 h-8 rounded-lg bg-primary-soft flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-display-kpi text-display-kpi text-text-primary tracking-tight font-semibold">₺24.850</div>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-default font-label-default bg-success-soft text-success font-medium">
+<span class="material-symbols-outlined text-[13px] mr-0.5">trending_up</span>+%12
+            </span>
+<span class="font-caption-muted text-caption-muted text-text-muted">önceki güne göre</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface p-5 rounded-xl shadow-sm flex flex-col justify-between hover:shadow transition-shadow">
+<div class="flex items-start justify-between">
+<span class="font-label-default text-label-default text-text-secondary font-medium tracking-wide">SATIŞ ADEDİ</span>
+<div class="w-8 h-8 rounded-lg bg-primary-soft flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-display-kpi text-display-kpi text-text-primary tracking-tight font-semibold">32 <span class="text-headline-section font-normal text-text-secondary">sipariş</span></div>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-default font-label-default bg-success-soft text-success font-medium">
+<span class="material-symbols-outlined text-[13px] mr-0.5">trending_up</span>+%8
+            </span>
+<span class="font-caption-muted text-caption-muted text-text-muted">önceki güne göre</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface p-5 rounded-xl shadow-sm flex flex-col justify-between hover:shadow transition-shadow">
+<div class="flex items-start justify-between">
+<span class="font-label-default text-label-default text-text-secondary font-medium tracking-wide">BRÜT KÂR</span>
+<div class="w-8 h-8 rounded-lg bg-primary-soft flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-display-kpi text-display-kpi text-text-primary tracking-tight font-semibold">₺8.450</div>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-default font-label-default bg-success-soft text-success font-medium">
+<span class="material-symbols-outlined text-[13px] mr-0.5">trending_up</span>+%6
+            </span>
+<span class="font-caption-muted text-caption-muted text-text-muted">%34 net marj</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface p-5 rounded-xl shadow-sm flex flex-col justify-between hover:shadow transition-shadow">
+<div class="flex items-start justify-between">
+<span class="font-label-default text-label-default text-text-secondary font-medium tracking-wide">ORTALAMA SEPET</span>
+<div class="w-8 h-8 rounded-lg bg-primary-soft flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">shopping_basket</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="font-display-kpi text-display-kpi text-text-primary tracking-tight font-semibold">₺776</div>
+<div class="mt-2 flex items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-default font-label-default bg-success-soft text-success font-medium">
+<span class="material-symbols-outlined text-[13px] mr-0.5">trending_up</span>+%3
+            </span>
+<span class="font-caption-muted text-caption-muted text-text-muted">2.4 ürün / fiş</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main 2-Column Responsive Workspace Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: ~65% (8 of 12 cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Sales Performance Chart Card -->
+<div class="bg-surface rounded-xl shadow-sm p-6 space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<div class="font-headline-section text-headline-section text-text-primary">Satış Performansı</div>
+<p class="font-caption-muted text-caption-muted text-text-secondary mt-0.5">Saatlik ciro akışı ve yoğunluk saatleri</p>
+</div>
+<!-- Time Tabs -->
+<div class="flex items-center bg-surface-secondary p-1 rounded-lg gap-1 self-start sm:self-auto">
+<button class="px-3 py-1 text-label-default font-label-default rounded-md bg-surface text-text-primary shadow-xs font-semibold" type="button">Bugün</button>
+<button class="px-3 py-1 text-label-default font-label-default rounded-md text-text-secondary hover:text-text-primary transition-colors" type="button">Bu Hafta</button>
+<button class="px-3 py-1 text-label-default font-label-default rounded-md text-text-secondary hover:text-text-primary transition-colors" type="button">Bu Ay</button>
+</div>
+</div>
+<!-- Highlight Metric Strip -->
+<div class="grid grid-cols-3 gap-3 bg-surface-container-low p-3.5 rounded-lg">
+<div>
+<span class="font-caption-muted text-caption-muted text-text-secondary uppercase">Zirve Saati</span>
+<div class="font-body-strong text-body-strong text-text-primary mt-0.5 flex items-center gap-1.5">
+<span>18:00</span>
+<span class="text-[11px] font-normal text-text-secondary font-body-table-numeric">(₺6.120)</span>
+</div>
+</div>
+<div>
+<span class="font-caption-muted text-caption-muted text-text-secondary uppercase">Hedef Gerçekleşme</span>
+<div class="font-body-strong text-body-strong text-text-primary mt-0.5 flex items-center gap-1.5">
+<span>%88.5</span>
+<span class="text-[11px] font-normal text-success font-body-table-numeric">+₺2.850</span>
+</div>
+</div>
+<div>
+<span class="font-caption-muted text-caption-muted text-text-secondary uppercase">Tahmini Kapanış</span>
+<div class="font-body-strong text-body-strong text-primary mt-0.5 font-body-table-numeric">
+                ₺28.500
+              </div>
+</div>
+</div>
+<!-- SVG Area/Line Chart -->
+<div class="w-full h-56 relative pt-2">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 180">
+<defs>
+<lineargradient id="salesGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#2563eb" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Subtle Gridlines -->
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="600" y1="30" y2="30"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="600" y1="80" y2="80"></line>
+<line stroke="#f1f5f9" stroke-width="1" x1="0" x2="600" y1="130" y2="130"></line>
+<!-- Target Benchmark Dashed Line -->
+<line opacity="0.6" stroke="#94A3B8" stroke-dasharray="4 4" stroke-width="1.2" x1="0" x2="600" y1="75" y2="75"></line>
+<text class="text-[10px] fill-text-muted font-caption-muted" text-anchor="end" x="590" y="70">Dünkü Ortalama</text>
+<!-- Area Fill -->
+<path d="M 0,165 
+                       C 50,160 80,140 120,95 
+                       C 150,60 170,110 210,125 
+                       C 250,140 280,75 320,55 
+                       C 360,35 390,95 430,90 
+                       C 470,85 500,25 540,20 
+                       C 565,18 585,45 600,60 
+                       L 600,175 L 0,175 Z" fill="url(#salesGrad)"></path>
+<!-- Trend Line -->
+<path d="M 0,165 
+                       C 50,160 80,140 120,95 
+                       C 150,60 170,110 210,125 
+                       C 250,140 280,75 320,55 
+                       C 360,35 390,95 430,90 
+                       C 470,85 500,25 540,20 
+                       C 565,18 585,45 600,60" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Highlight Peaks -->
+<!-- 12:00 Peak -->
+<circle class="fill-surface stroke-primary" cx="120" cy="95" r="4" stroke-width="2"></circle>
+<!-- 15:30 Peak -->
+<circle class="fill-surface stroke-primary" cx="320" cy="55" r="4" stroke-width="2"></circle>
+<!-- 18:00 Peak -->
+<circle class="fill-primary stroke-surface" cx="540" cy="20" r="5" stroke-width="2"></circle>
+</svg>
+<!-- Chart Horizontal Time Markers -->
+<div class="flex justify-between items-center text-caption-muted font-caption-muted text-text-muted pt-2 px-1">
+<span>10:00</span>
+<span class="text-text-primary font-medium">12:00 (₺3.800)</span>
+<span>14:00</span>
+<span class="text-text-primary font-medium">15:30 (₺5.200)</span>
+<span>17:00</span>
+<span class="text-primary font-semibold">18:00 (₺6.120)</span>
+<span>20:00</span>
+</div>
+</div>
+</div>
+<!-- Recent Transactions Table Card -->
+<div class="bg-surface rounded-xl shadow-sm overflow-hidden">
+<div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<div class="font-headline-section text-headline-section text-text-primary">Son İşlemler</div>
+<p class="font-caption-muted text-caption-muted text-text-secondary mt-0.5">Gerçekleşen son perakende ve ödeme hareketleri</p>
+</div>
+<!-- Table Navigation Filter Tabs -->
+<div class="flex items-center gap-1 bg-surface-secondary p-1 rounded-lg">
+<button class="px-2.5 py-1 text-label-default font-label-default rounded-md bg-surface text-text-primary font-semibold shadow-xs" type="button">Tümü</button>
+<button class="px-2.5 py-1 text-label-default font-label-default rounded-md text-text-secondary hover:text-text-primary transition-colors" type="button">Satışlar</button>
+<button class="px-2.5 py-1 text-label-default font-label-default rounded-md text-text-secondary hover:text-text-primary transition-colors" type="button">Stok Girişi</button>
+<button class="px-2.5 py-1 text-label-default font-label-default rounded-md text-text-secondary hover:text-text-primary transition-colors" type="button">Tahsilatlar</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary text-text-secondary font-label-default text-label-default uppercase">
+<th class="py-2.5 px-4 font-semibold">Fiş No / Saat</th>
+<th class="py-2.5 px-4 font-semibold">Müşteri</th>
+<th class="py-2.5 px-4 font-semibold text-center">Ürün</th>
+<th class="py-2.5 px-4 font-semibold">Ödeme Türü</th>
+<th class="py-2.5 px-4 font-semibold text-right">Tutar</th>
+<th class="py-2.5 px-4 font-semibold text-center">Durum</th>
+<th class="py-2.5 px-3"></th>
+</tr>
+</thead>
+<tbody class="text-body-table font-body-table divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-secondary/60 transition-colors group">
+<td class="py-3 px-4">
+<div class="font-body-strong font-body-table-numeric text-text-primary">#FS-2026-9812</div>
+<div class="font-caption-muted text-caption-muted text-text-muted">18:42 • Nişantaşı Kasa 1</div>
+</td>
+<td class="py-3 px-4">
+<div class="font-body-strong text-text-primary">Zeynep Kaya</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">VIP Müşteri (Gold)</div>
+</td>
+<td class="py-3 px-4 text-center font-body-table-numeric text-text-secondary">
+                    3 Parça
+                  </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-label-default font-medium bg-surface-secondary text-text-primary">
+<span class="material-symbols-outlined text-[14px] text-primary">credit_card</span>
+                      Kredi Kartı
+                    </span>
+</td>
+<td class="py-3 px-4 text-right font-body-strong font-body-table-numeric text-text-primary">
+                    ₺2.450,00
+                  </td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-soft text-success">
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="w-8 h-8 rounded-lg hover:bg-surface-secondary flex items-center justify-center text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-secondary/60 transition-colors group">
+<td class="py-3 px-4">
+<div class="font-body-strong font-body-table-numeric text-text-primary">#FS-2026-9811</div>
+<div class="font-caption-muted text-caption-muted text-text-muted">18:15 • Nişantaşı Kasa 2</div>
+</td>
+<td class="py-3 px-4">
+<div class="font-body-strong text-text-primary">Emre Demir</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Genel Müşteri</div>
+</td>
+<td class="py-3 px-4 text-center font-body-table-numeric text-text-secondary">
+                    1 Parça
+                  </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-label-default font-medium bg-surface-secondary text-text-primary">
+<span class="material-symbols-outlined text-[14px] text-success">payments</span>
+                      Nakit
+                    </span>
+</td>
+<td class="py-3 px-4 text-right font-body-strong font-body-table-numeric text-text-primary">
+                    ₺890,00
+                  </td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-soft text-success">
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="w-8 h-8 rounded-lg hover:bg-surface-secondary flex items-center justify-center text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-secondary/60 transition-colors group">
+<td class="py-3 px-4">
+<div class="font-body-strong font-body-table-numeric text-text-primary">#FS-2026-9810</div>
+<div class="font-caption-muted text-caption-muted text-text-muted">17:50 • Nişantaşı Kasa 1</div>
+</td>
+<td class="py-3 px-4">
+<div class="font-body-strong text-text-primary">Selin Aksoy</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Sadakat Üyesi</div>
+</td>
+<td class="py-3 px-4 text-center font-body-table-numeric text-text-secondary">
+                    4 Parça
+                  </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-label-default font-medium bg-surface-secondary text-text-primary">
+<span class="material-symbols-outlined text-[14px] text-info">call_split</span>
+                      Parçalı
+                    </span>
+</td>
+<td class="py-3 px-4 text-right font-body-strong font-body-table-numeric text-text-primary">
+                    ₺3.620,00
+                  </td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-soft text-success">
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="w-8 h-8 rounded-lg hover:bg-surface-secondary flex items-center justify-center text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-secondary/60 transition-colors group">
+<td class="py-3 px-4">
+<div class="font-body-strong font-body-table-numeric text-text-primary">#FS-2026-9809</div>
+<div class="font-caption-muted text-caption-muted text-text-muted">16:30 • Nişantaşı Kasa 1</div>
+</td>
+<td class="py-3 px-4">
+<div class="font-body-strong text-text-primary">Aylin Koç</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Yeni Müşteri</div>
+</td>
+<td class="py-3 px-4 text-center font-body-table-numeric text-text-secondary">
+                    2 Parça
+                  </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-label-default font-medium bg-surface-secondary text-text-primary">
+<span class="material-symbols-outlined text-[14px] text-primary">credit_card</span>
+                      Kredi Kartı
+                    </span>
+</td>
+<td class="py-3 px-4 text-right font-body-strong font-body-table-numeric text-text-primary">
+                    ₺1.850,00
+                  </td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-soft text-success">
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="w-8 h-8 rounded-lg hover:bg-surface-secondary flex items-center justify-center text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-secondary/60 transition-colors group">
+<td class="py-3 px-4">
+<div class="font-body-strong font-body-table-numeric text-text-primary">#FS-2026-9808</div>
+<div class="font-caption-muted text-caption-muted text-text-muted">15:10 • Online POS Senk.</div>
+</td>
+<td class="py-3 px-4">
+<div class="font-body-strong text-text-primary">Can Tunç</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Online Sipariş (#TR-4421)</div>
+</td>
+<td class="py-3 px-4 text-center font-body-table-numeric text-text-secondary">
+                    1 Parça
+                  </td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-label-default font-medium bg-surface-secondary text-text-primary">
+<span class="material-symbols-outlined text-[14px] text-primary">shopping_bag</span>
+                      Online POS
+                    </span>
+</td>
+<td class="py-3 px-4 text-right font-body-strong font-body-table-numeric text-text-primary">
+                    ₺1.200,00
+                  </td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-success-soft text-success">
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="w-8 h-8 rounded-lg hover:bg-surface-secondary flex items-center justify-center text-text-muted hover:text-text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-3 bg-surface text-center">
+<a class="inline-flex items-center gap-1 font-body-strong text-body-table text-primary hover:text-primary-hover transition-colors" href="#">
+<span>Tüm Satış Geçmişini İncele (32 Fiş)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: ~35% (4 of 12 cols) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Critical Alerts & Action Center -->
+<div class="bg-surface rounded-xl shadow-sm p-5 space-y-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+<h2 class="font-title-card text-title-card text-text-primary font-semibold">Kritik Uyarılar & Aksiyonlar</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning font-label-default text-label-default font-semibold">4 Aksiyon</span>
+</div>
+<div class="space-y-2.5 pt-1">
+<!-- Action 1 -->
+<div class="p-3 bg-surface-container-low hover:bg-surface-secondary rounded-lg transition-colors flex items-start justify-between gap-3 cursor-pointer group">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-warning-soft text-warning flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">percent</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary group-hover:text-primary transition-colors">Onay Bekleyen İndirim</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary mt-0.5">Kasiyer yetki limitini aşan 2 talep bekliyor</div>
+</div>
+</div>
+<button class="px-2.5 py-1 text-label-default bg-surface text-text-primary rounded shadow-xs hover:bg-primary hover:text-on-primary transition-colors font-semibold shrink-0" type="button">İncele</button>
+</div>
+<!-- Action 2 -->
+<div class="p-3 bg-surface-container-low hover:bg-surface-secondary rounded-lg transition-colors flex items-start justify-between gap-3 cursor-pointer group">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-danger-soft text-danger flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary group-hover:text-primary transition-colors">Kritik Stok Seviyesi</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary mt-0.5">İpek Gömlek & Triko dahil 4 ürün tükendi</div>
+</div>
+</div>
+<button class="px-2.5 py-1 text-label-default bg-surface text-text-primary rounded shadow-xs hover:bg-primary hover:text-on-primary transition-colors font-semibold shrink-0" type="button">Sipariş Ver</button>
+</div>
+<!-- Action 3 -->
+<div class="p-3 bg-surface-container-low hover:bg-surface-secondary rounded-lg transition-colors flex items-start justify-between gap-3 cursor-pointer group">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">schedule_send</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary group-hover:text-primary transition-colors">Vadesi Yaklaşan Ödeme</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary mt-0.5">₺14.200 — Ege Tekstil (Yarın)</div>
+</div>
+</div>
+<button class="px-2.5 py-1 text-label-default bg-surface text-text-primary rounded shadow-xs hover:bg-primary hover:text-on-primary transition-colors font-semibold shrink-0" type="button">Öde</button>
+</div>
+<!-- Action 4 -->
+<div class="p-3 bg-surface-container-low hover:bg-surface-secondary rounded-lg transition-colors flex items-start justify-between gap-3 cursor-pointer group">
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-success-soft text-success flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary group-hover:text-primary transition-colors">Kasa Durumu Kontrolü</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary mt-0.5">Kasa 1 mutabakatı eşleşiyor (₺12.450)</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-success shrink-0 mt-1">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Financial Summary Card -->
+<div class="bg-surface rounded-xl shadow-sm p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-title-card text-title-card text-text-primary font-semibold">Finansal Durum Özeti</h2>
+<span class="font-caption-muted text-caption-muted text-text-secondary">Bugün 19:00 İtibarıyla</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary/70">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface flex items-center justify-center text-text-primary shadow-xs">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary">Toplam Kasa</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Nakit fiziksel bakiye</div>
+</div>
+</div>
+<span class="font-body-strong font-body-table-numeric text-text-primary text-[15px]">₺12.450,00</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary/70">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[16px]">credit_score</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary">Banka Hesapları</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Garanti & Yapı Kredi</div>
+</div>
+</div>
+<span class="font-body-strong font-body-table-numeric text-text-primary text-[15px]">₺84.200,00</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary/70">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface flex items-center justify-center text-info shadow-xs">
+<span class="material-symbols-outlined text-[16px]">pending_actions</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary">Beklenen POS Alacağı</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">T+1 takas bloke</div>
+</div>
+</div>
+<span class="font-body-strong font-body-table-numeric text-info text-[15px]">₺18.600,00</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-secondary/70">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-surface flex items-center justify-center text-danger shadow-xs">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+</div>
+<div>
+<div class="font-body-strong text-body-table text-text-primary">Tedarikçi Borçları</div>
+<div class="font-caption-muted text-caption-muted text-text-secondary">Toplam açık cari bakiye</div>
+</div>
+</div>
+<span class="font-body-strong font-body-table-numeric text-danger text-[15px]">₺26.400,00</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between text-body-table border-t border-surface-container">
+<span class="font-caption-muted text-caption-muted text-text-secondary">Net Likidite Pozisyonu:</span>
+<span class="font-body-strong font-body-table-numeric text-success">₺88.850,00</span>
+</div>
+</div>
+<!-- Quick Category Breakdown Mini Widget -->
+<div class="bg-surface rounded-xl shadow-sm p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-title-card text-title-card text-text-primary font-semibold">Hızlı Kategori Dağılımı</h2>
+<span class="font-caption-muted text-caption-muted text-text-secondary">Hacim Payı</span>
+</div>
+<!-- Multi-Segment Visual Progress Bar -->
+<div class="w-full h-3 rounded-full bg-surface-secondary flex overflow-hidden">
+<div class="bg-primary h-full" style="width: 45%;" title="Elbise %45"></div>
+<div class="bg-primary-container h-full" style="width: 25%;" title="Triko & Kazak %25"></div>
+<div class="bg-tertiary-fixed-dim h-full" style="width: 20%;" title="Dış Giyim %20"></div>
+<div class="bg-text-muted h-full" style="width: 10%;" title="Aksesuar %10"></div>
+</div>
+<!-- Breakdown List -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<div class="min-w-0">
+<div class="font-caption-muted text-caption-muted text-text-secondary truncate">Elbise</div>
+<div class="font-body-strong font-body-table-numeric text-body-table text-text-primary">%45 <span class="font-normal text-text-muted text-[11px]">(₺11.182)</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container shrink-0"></span>
+<div class="min-w-0">
+<div class="font-caption-muted text-caption-muted text-text-secondary truncate">Triko & Kazak</div>
+<div class="font-body-strong font-body-table-numeric text-body-table text-text-primary">%25 <span class="font-normal text-text-muted text-[11px]">(₺6.212)</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim shrink-0"></span>
+<div class="min-w-0">
+<div class="font-caption-muted text-caption-muted text-text-secondary truncate">Dış Giyim</div>
+<div class="font-body-strong font-body-table-numeric text-body-table text-text-primary">%20 <span class="font-normal text-text-muted text-[11px]">(₺4.970)</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-text-muted shrink-0"></span>
+<div class="min-w-0">
+<div class="font-caption-muted text-caption-muted text-text-secondary truncate">Aksesuar</div>
+<div class="font-body-strong font-body-table-numeric text-body-table text-text-primary">%10 <span class="font-normal text-text-muted text-[11px]">(₺2.485)</span></div>
+</div>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full py-2 bg-surface-secondary hover:bg-surface-variant text-text-primary rounded-lg text-label-default font-body-strong transition-colors flex items-center justify-center gap-1" type="button">
+<span>Kategori Detay Raporu</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

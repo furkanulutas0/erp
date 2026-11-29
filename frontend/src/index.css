@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/* Tasarım tokenları — Stitch projesi (Butik Yönetim Sistemi) ve docs/design.md */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-primary-deep: #004ac6;
+  --color-background: #f7f9fb;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f1f5f9;
+  --color-surface-low: #f2f4f6;
+  --color-surface-variant: #e0e3e5;
+  --color-border: #e2e8f0;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-success: #16a34a;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-info: #0284c7;
+  --color-info-soft: #f0f9ff;
+  --color-tertiary: #b7c8e1;
+
+  --text-page: 24px;
+  --text-page--line-height: 32px;
+  --text-page--letter-spacing: -0.02em;
+  --text-section: 18px;
+  --text-section--line-height: 24px;
+  --text-card: 15px;
+  --text-card--line-height: 20px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-table: 13px;
+  --text-table--line-height: 18px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-caption: 11px;
+  --text-caption--line-height: 14px;
+  --text-kpi: 30px;
+  --text-kpi--line-height: 38px;
+  --text-kpi--letter-spacing: -0.02em;
+
+  --radius-card: 12px;
+  --radius-modal: 16px;
+}
+
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body {
+    @apply bg-background text-text-primary font-sans text-body antialiased;
+    font-feature-settings: 'cv11';
+  }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  input[type='number']::-webkit-inner-spin-button { opacity: 0.4; }
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.ms {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  user-select: none;
+}
+.ms-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+
+.skeleton { @apply rounded-md bg-surface-secondary; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }

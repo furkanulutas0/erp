@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: butik
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    # Varsayılan: geliştirmede gömülü PostgreSQL (EmbeddedDb). Üretimde SPRING_DATASOURCE_URL ile ezilir.
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:54329/butik}
+    username: ${SPRING_DATASOURCE_USERNAME:butik_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:butik_app}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    url: ${FLYWAY_URL:${spring.datasource.url}}
+    user: ${FLYWAY_USER:postgres}
+    password: ${FLYWAY_PASSWORD:postgres}
+    placeholders:
+      appRole: ${spring.datasource.username}
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+butik:
+  embedded-db:
+    enabled: ${BUTIK_EMBEDDED_DB:true}
+    port: 54329
+    data-dir: .data/pg
+  jwt:
+    # Geliştirme anahtarı; üretimde BUTIK_JWT_SECRET ile en az 32 bayt verilmelidir.
+    secret: ${BUTIK_JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl-hours: 12
+  demo-data: ${BUTIK_DEMO_DATA:true}
+  cors-origins: ${BUTIK_CORS_ORIGINS:http://localhost:5173}
+
+logging:
+  level:
+    org.springframework.security: WARN

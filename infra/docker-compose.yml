@@ -1,0 +1,16 @@
+# Yerel geliştirme için harici PostgreSQL (Docker kuruluysa). Docker yoksa backend gömülü PostgreSQL kullanır.
+#   docker compose -f infra/docker-compose.yml up -d
+#   SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/butik FLYWAY_PASSWORD=postgres mvn -f backend spring-boot:run
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: butik
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./init-app-role.sql:/docker-entrypoint-initdb.d/01-app-role.sql:ro
+volumes:
+  pgdata:
