@@ -55,6 +55,8 @@ public final class EmbeddedDb {
                                                              String appPassword) {
         try {
             Path data = home.resolve("data");
+            Files.createDirectories(home);
+            grantCurrentUser(home);
             Files.createDirectories(data);
             Files.createDirectories(home.resolve("runtime"));
             stopOrphan(data);
@@ -80,6 +82,28 @@ public final class EmbeddedDb {
             throw new UncheckedIOException(e);
         } catch (SQLException e) {
             throw new IllegalStateException("Yerel veritabanı güvenliği ayarlanamadı", e);
+        }
+    }
+
+    /**
+     * Windows'ta PostgreSQL yönetici yetkisini bırakarak çalışır. Klasör yalnızca "Administrators" grubu üzerinden
+     * yazılabiliyorsa initdb "Permission denied" verir; kullanıcıya doğrudan (alt klasörlere miras kalan) izin verilir.
+     */
+    private static void grantCurrentUser(Path home) throws IOException {
+        if (!System.getProperty("os.name").startsWith("Windows")) {
+            return;
+        }
+        String domain = System.getenv("USERDOMAIN");
+        String user = (domain == null ? "" : domain + "\\") + System.getenv("USERNAME");
+        Process p = new ProcessBuilder("icacls", home.toString(), "/grant", user + ":(OI)(CI)F", "/T", "/C", "/Q")
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start();
+        try {
+            // Başarısız olursa (ör. başka kullanıcının klasörü) initdb/pg_ctl kendi hatasını verir.
+            p.waitFor(60, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 
