@@ -67,10 +67,20 @@ jobs:
               if (Test-Path $urlFile) { return (Get-Content $urlFile).Trim() }
               Start-Sleep 1
             }
-            Get-ChildItem $env:ProgramData -Recurse -Depth 2 -ErrorAction SilentlyContinue | ForEach-Object FullName
-            Get-ChildItem (Join-Path $env:ProgramData 'Butik\logs\*.log') -ErrorAction SilentlyContinue |
-              ForEach-Object { "=== $($_.Name)"; Get-Content $_ -Tail 80 }
-            Get-Process Butik, postgres, initdb, pg_ctl -ErrorAction SilentlyContinue | Format-Table Id, ProcessName
+            # Fonksiyon içindeki çıktı dönüş değerine karışır; Out-Host ile doğrudan yazdırılır.
+            & {
+              "ProgramData=$env:ProgramData"
+              Get-ChildItem $env:ProgramData, 'C:\ProgramData\Butik' -Recurse -Depth 2 -ErrorAction SilentlyContinue | ForEach-Object FullName
+              Get-ChildItem (Join-Path $env:ProgramData 'Butik\logs\*.log'), 'C:\ProgramData\Butik\logs\*.log' -ErrorAction SilentlyContinue |
+                ForEach-Object { "=== $($_.FullName)"; Get-Content $_ -Tail 80 }
+              Get-Process Butik, postgres, initdb, pg_ctl -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id) $($_.ProcessName)" }
+              # Konsollu Java ile aynı açılışı yapıp ekrana dökülen hatayı yakala.
+              $p = Start-Process java -ArgumentList '-Dbutik.desktop=true', '-jar', 'input\butik.jar' -PassThru -RedirectStandardOutput out.log -RedirectStandardError err.log
+              Start-Sleep 45
+              "java exited=$($p.HasExited)"
+              Get-Content out.log, err.log -Tail 80
+              if (-not $p.HasExited) { $p.Kill($true) }
+            } | Out-Host
             throw 'Uygulama açılmadı'
           }
           $url = Start-Butik
