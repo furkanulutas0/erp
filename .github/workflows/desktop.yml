@@ -4,6 +4,7 @@ name: Masaüstü (Windows kurulum dosyası)
 on:
   workflow_dispatch:
   push:
+    branches: [masaustu-surum]
     tags: ['masaustu-v*']
   pull_request:
     paths: ['backend/**', 'frontend/**', '.github/workflows/desktop.yml']
@@ -66,7 +67,10 @@ jobs:
               if (Test-Path $urlFile) { return (Get-Content $urlFile).Trim() }
               Start-Sleep 1
             }
-            Get-Content (Join-Path $env:ProgramData 'Butik\logs\butik.log') -Tail 80 -ErrorAction SilentlyContinue
+            Get-ChildItem $env:ProgramData -Recurse -Depth 2 -ErrorAction SilentlyContinue | ForEach-Object FullName
+            Get-ChildItem (Join-Path $env:ProgramData 'Butik\logs\*.log') -ErrorAction SilentlyContinue |
+              ForEach-Object { "=== $($_.Name)"; Get-Content $_ -Tail 80 }
+            Get-Process Butik, postgres, initdb, pg_ctl -ErrorAction SilentlyContinue | Format-Table Id, ProcessName
             throw 'Uygulama açılmadı'
           }
           $url = Start-Butik

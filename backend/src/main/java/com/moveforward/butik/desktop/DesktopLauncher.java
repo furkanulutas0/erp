@@ -149,6 +149,13 @@ public final class DesktopLauncher {
 
     private static void fail(Throwable e) {
         e.printStackTrace();
+        // Pencereli Windows uygulamasında konsol yoktur ve veritabanı günlükçüden önce açılır: hatayı dosyaya yaz.
+        try (var out = new java.io.PrintWriter(Files.newBufferedWriter(
+                DesktopHome.resolve().resolve("logs/startup-error.log")))) {
+            e.printStackTrace(out);
+        } catch (IOException ignored) {
+            // Günlük yazılamıyorsa aşağıdaki pencere tek bilgi kaynağıdır.
+        }
         if (!GraphicsEnvironment.isHeadless() && Boolean.parseBoolean(System.getProperty("butik.open", "true"))) {
             JOptionPane.showMessageDialog(null,
                     "Uygulama başlatılamadı.\n" + e.getMessage() + "\n\nGünlükler: " + DesktopHome.resolve().resolve("logs"),
