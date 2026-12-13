@@ -46,6 +46,10 @@ public final class DesktopLauncher {
             Path home = DesktopHome.resolve();
             Files.createDirectories(home.resolve("logs"));
             Path urlFile = home.resolve("url.txt");
+            if (System.getProperty("os.name").startsWith("Windows")
+                    && !java.nio.charset.StandardCharsets.US_ASCII.newEncoder().canEncode(home.toString())) {
+                throw new IllegalStateException("Veri klasörünün yolunda Türkçe karakter olamaz: " + home);
+            }
 
             var channel = FileChannel.open(home.resolve("app.lock"), StandardOpenOption.CREATE, StandardOpenOption.WRITE);
             appLock = channel.tryLock();

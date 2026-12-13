@@ -132,6 +132,9 @@ Arayüz ve fontlar jar'a gömüldü, `desktop` açılışı (rastgele anahtar ve
 İncelemede sonradan görülen: gömülü PostgreSQL kütüphanesi varsayılan olarak `fsync`'i kapatıyor; masaüstünde
 açıldı, yoksa elektrik kesintisinde veritabanı bozulabilirdi.
 
+Windows derlemesinde görülen: PostgreSQL, yolunda Türkçe karakter olan klasörden çalışmıyor (`initdb`: "invalid
+binary"). Veri `C:\ProgramData\Butik` altında olduğu için kullanıcı adından etkilenmez.
+
 Bilinen sınırlar: veri klasörü kurulumu ilk açan Windows kullanıcısına aittir (ikinci kullanıcı hesabından
 açılmayabilir); yedekleme henüz yok (Aşama 2).
 

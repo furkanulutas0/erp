@@ -57,8 +57,9 @@ jobs:
         timeout-minutes: 10
         run: |
           $ErrorActionPreference = 'Stop'
-          # Veri klasörü yolunda boşluk ve Türkçe karakter bilerek var.
-          $env:ProgramData = Join-Path $env:RUNNER_TEMP 'Şükrü deneme'
+          # Yolda boşluk bilerek var. Türkçe karakter yok: Windows'ta PostgreSQL böyle bir yoldan çalışmıyor;
+          # gerçek kurulumda klasör her zaman C:\ProgramData\Butik'tir.
+          $env:ProgramData = Join-Path $env:RUNNER_TEMP 'Butik deneme'
           $env:JAVA_TOOL_OPTIONS = '-Dbutik.open=false -Dbutik.tray=false'
           $urlFile = Join-Path $env:ProgramData 'Butik\url.txt'
           function Start-Butik {
