@@ -55,6 +55,46 @@
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
 
+  <profiles>
+    <!-- Masaüstü paketi: arayüz jar'a gömülür (önce frontend'de `npm run build`) ve Windows PostgreSQL'i eklenir. -->
+    <profile>
+      <id>desktop</id>
+      <dependencies>
+        <dependency>
+          <groupId>io.zonky.test.postgres</groupId>
+          <artifactId>embedded-postgres-binaries-windows-amd64</artifactId>
+          <version>18.7.0</version>
+        </dependency>
+      </dependencies>
+      <build>
+        <resources>
+          <resource><directory>src/main/resources</directory><filtering>false</filtering></resource>
+          <resource><directory>../frontend/dist</directory><targetPath>static</targetPath></resource>
+        </resources>
+      </build>
+    </profile>
+    <!-- Kurulum dosyasını küçültür: yalnızca Windows ikilileri kalır. -->
+    <profile>
+      <id>windows-only</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+              <excludes>
+                <exclude><groupId>io.zonky.test.postgres</groupId><artifactId>embedded-postgres-binaries-linux-amd64</artifactId></exclude>
+                <exclude><groupId>io.zonky.test.postgres</groupId><artifactId>embedded-postgres-binaries-linux-amd64-alpine</artifactId></exclude>
+                <exclude><groupId>io.zonky.test.postgres</groupId><artifactId>embedded-postgres-binaries-darwin-amd64</artifactId></exclude>
+                <exclude><groupId>io.zonky.test.postgres</groupId><artifactId>embedded-postgres-binaries-darwin-arm64v8</artifactId></exclude>
+              </excludes>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
   <build>
     <plugins>
       <plugin>

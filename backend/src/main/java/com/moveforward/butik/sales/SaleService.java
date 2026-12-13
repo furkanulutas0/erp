@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
@@ -335,7 +336,7 @@ public class SaleService {
     }
 
     public List<SaleRow> list(LocalDate from, LocalDate to, String q, String method, UUID userId, int limit) {
-        String like = q == null || q.isBlank() ? null : "%" + q.trim().toLowerCase() + "%";
+        String like = q == null || q.isBlank() ? null : "%" + q.trim().toLowerCase(Locale.ROOT) + "%";
         return jdbc.sql(SALE_SELECT + """
                          WHERE s.sold_at >= :from AND s.sold_at < :to
                            AND (CAST(:q AS text) IS NULL OR lower(s.no) LIKE :q OR lower(coalesce(s.document_no, '')) LIKE :q

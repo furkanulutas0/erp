@@ -462,6 +462,7 @@ function SaleCompleted({ sale, onNew }: { sale: SaleDetail; onNew: () => void })
   const { user, can } = useAuth()
   const settings = useQuery({ queryKey: ['settings'], queryFn: () => api.get<Settings>('/settings') })
   const s = sale.sale
+  const online = useOnline()
   const change = sale.payments.reduce((a, p) => a + (p.tendered ? Number(p.tendered) - Number(p.amount) : 0), 0)
   const text = [`${user?.tenantName} — Bilgi Fişi`, `${s.no} · ${dateTime(s.soldAt)}`, ...sale.lines.map((l) => `${l.qty}× ${l.productName} (${l.variantLabel}) ${tl(l.lineTotal)}`),
     s.discountTotal > 0 ? `İndirim: −${tl(s.discountTotal)}` : '', `Toplam: ${tl(s.total)}`, 'Bu belge bilgi fişidir, mali değeri yoktur.'].filter(Boolean).join('\n')
@@ -479,7 +480,9 @@ function SaleCompleted({ sale, onNew }: { sale: SaleDetail; onNew: () => void })
         <div className="grid grid-cols-2 gap-2">
           <Button size="xl" variant="primary" icon="add_shopping_cart" className="col-span-2" onClick={onNew} autoFocus>Yeni Satış</Button>
           <Button size="lg" icon="print" onClick={() => window.print()}>Bilgi fişi yazdır</Button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer"><Button size="lg" icon="chat" className="w-full">WhatsApp ile gönder</Button></a>
+          {online
+            ? <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer"><Button size="lg" icon="chat" className="w-full">WhatsApp ile gönder</Button></a>
+            : <Button size="lg" icon="chat" disabled title="İnternet bağlantısı gerekir">WhatsApp ile gönder</Button>}
           {can('sales.view') && <Link to={`/satislar/${s.id}`} className="col-span-2"><Button size="lg" variant="ghost" icon="receipt_long" className="w-full">Satış detayına git</Button></Link>}
         </div>
         <p className="text-caption text-text-muted">Resmi satış belgesi (ÖKC fişi / e-Arşiv) bu uygulama dışında oluşturulur.</p>

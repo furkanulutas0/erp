@@ -1,0 +1,109 @@
+name: Masaüstü (Windows kurulum dosyası)
+
+# masaustu-vX.Y.Z etiketi gönderilince kurulum dosyası ön sürüm (release) olarak yayınlanır.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['masaustu-v*']
+  pull_request:
+    paths: ['backend/**', 'frontend/**', '.github/workflows/desktop.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows .exe
+    runs-on: windows-2022
+    env:
+      APP_VERSION: 0.1.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürüm numarasını etiketten al
+        if: startsWith(github.ref, 'refs/tags/masaustu-v')
+        shell: pwsh
+        run: |
+          "APP_VERSION=$($env:GITHUB_REF_NAME -replace '^masaustu-v','')" | Out-File $env:GITHUB_ENV -Append
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Arayüzü derle
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Uygulama jar'ı (arayüz gömülü, yalnızca Windows ikilileri)
+        working-directory: backend
+        run: mvn -B -ntp "-Pdesktop,windows-only" -DskipTests clean package
+
+      - name: Uygulama klasörü (Java dahil)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory input | Out-Null
+          Copy-Item backend/target/butik-backend-*.jar input/butik.jar
+          jpackage --type app-image --name Butik --app-version $env:APP_VERSION `
+            --input input --main-jar butik.jar --java-options "-Dbutik.desktop=true" --dest image
+
+      - name: Duman testi (kurulum, kayıt, zorla kapatma, yeniden açılış)
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Veri klasörü yolunda boşluk ve Türkçe karakter bilerek var.
+          $env:ProgramData = Join-Path $env:RUNNER_TEMP 'Şükrü deneme'
+          $env:JAVA_TOOL_OPTIONS = '-Dbutik.open=false -Dbutik.tray=false'
+          $urlFile = Join-Path $env:ProgramData 'Butik\url.txt'
+          function Start-Butik {
+            Start-Process image\Butik\Butik.exe
+            foreach ($i in 1..120) {
+              if (Test-Path $urlFile) { return (Get-Content $urlFile).Trim() }
+              Start-Sleep 1
+            }
+            Get-Content (Join-Path $env:ProgramData 'Butik\logs\butik.log') -Tail 80 -ErrorAction SilentlyContinue
+            throw 'Uygulama açılmadı'
+          }
+          $url = Start-Butik
+          if ((Invoke-WebRequest "$url/urunler").Content -notmatch '<div id="root">') { throw 'Arayüz sunulmuyor' }
+          $body = @{ businessName = 'Deneme'; ownerName = 'Test'; email = 't@t.local'; password = 'deneme-123456' } | ConvertTo-Json
+          Invoke-RestMethod "$url/api/v1/auth/register" -Method Post -ContentType 'application/json' -Body $body | Out-Null
+
+          Stop-Process -Name Butik -Force
+          Start-Sleep 3
+          Remove-Item $urlFile
+          $url = Start-Butik
+          $login = @{ email = 't@t.local'; password = 'deneme-123456' } | ConvertTo-Json
+          Invoke-RestMethod "$url/api/v1/auth/login" -Method Post -ContentType 'application/json' -Body $login | Out-Null
+          Stop-Process -Name Butik -Force
+          Get-Process postgres -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - name: Kurulum dosyası
+        shell: pwsh
+        run: |
+          jpackage --type exe --name Butik --app-version $env:APP_VERSION --app-image image\Butik --dest installer `
+            --win-menu --win-shortcut --win-dir-chooser --win-upgrade-uuid 7f3c1a52-9d0e-4b6f-8a21-5c4e9b2d7a10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Butik-kurulum
+          path: installer/*.exe
+
+      - name: Ön sürüm olarak yayınla
+        if: startsWith(github.ref, 'refs/tags/masaustu-v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = (Get-ChildItem installer/*.exe).FullName
+          $notes = @'
+          Windows 10/11 (64 bit) kurulum dosyası. İnternet gerekmez; veriler C:\ProgramData\Butik klasöründe tutulur.
+
+          **Deneme sürümüdür, gerçek işletme verisiyle kullanmayın:** yedekleme, lisans ve güncelleme henüz yok.
+          Dosya imzasız olduğu için Windows SmartScreen uyarısı çıkar ("Ek bilgi" → "Yine de çalıştır").
+          '@
+          gh release create $env:GITHUB_REF_NAME $exe --verify-tag --prerelease --title "Masaüstü $env:APP_VERSION (deneme)" --notes $notes

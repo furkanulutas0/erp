@@ -40,6 +40,20 @@ Testler (gömülü PostgreSQL ile entegrasyon testleri dahil):
 cd backend && mvn test
 ```
 
+## Masaüstü (çevrimdışı) sürüm
+
+Arayüz, Java ve PostgreSQL tek pakette; internet gerekmez. Ayrıntılar: [docs/desktop_plan.md](docs/desktop_plan.md).
+
+```bash
+cd frontend && npm ci && npm run build
+cd ../backend && mvn -Pdesktop clean package -DskipTests
+java -Dbutik.desktop=true -jar target/butik-backend-0.1.0-SNAPSHOT.jar
+```
+
+Veriler `C:\ProgramData\Butik` (Windows) ya da `~/.butik` altında tutulur. Windows kurulum dosyasını
+`.github/workflows/desktop.yml` üretir (Actions → çalıştırmanın `Butik-kurulum` çıktısı). **Henüz yedekleme yok:
+gerçek işletme verisiyle kullanmayın.**
+
 ## Mimari
 
 - **backend/** — Java 21 hedefli Spring Boot 4.2, modüller spec bölümleriyle birebir paketlenmiştir: `tenant`, `identity`, `catalog`,
