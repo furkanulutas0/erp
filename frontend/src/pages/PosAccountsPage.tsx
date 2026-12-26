@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useAccounts } from '../lib/hooks'
-import type { PosReceivable } from '../lib/types'
+import type { Account, PosReceivable } from '../lib/types'
 import { date, tl } from '../lib/format'
 import { Badge, Button, Card, CardHeader, EmptyState, Icon, PageHeader, Table, TableSkeleton, Td, Th } from '../components/ui'
 import { ConfirmDialog, useToast } from '../components/overlay'
@@ -15,6 +15,7 @@ export function PosAccountsPage() {
   const q = useQuery({ queryKey: ['pos-receivables'], queryFn: () => api.get<PosReceivable[]>('/finance/pos-receivables') })
   const [settle, setSettle] = useState<PosReceivable | null>(null)
   const [adding, setAdding] = useState<'POS' | 'BANK' | null>(null)
+  const [editing, setEditing] = useState<Account | null>(null)
   const qc = useQueryClient()
   const toast = useToast()
   const m = useMutation({
@@ -35,7 +36,9 @@ export function PosAccountsPage() {
             <tbody>{q.data.map((p) => (
               <tr key={p.accountId} className="hover:bg-surface-secondary/60">
                 <Td><div className="flex items-center gap-2.5"><div className="flex h-8 w-8 items-center justify-center rounded-lg bg-info-soft text-info"><Icon name="credit_card" /></div>
-                  <div><div className="font-semibold">{p.name}</div><div className="text-caption text-text-muted">%{Number(p.commissionRate)} · {p.valueDays} gün valör → {p.linkedAccountName}</div></div></div></Td>
+                  <div><div className="font-semibold">{p.name}</div><div className="text-caption text-text-muted">%{Number(p.commissionRate)} · {p.valueDays} gün valör → {p.linkedAccountName}</div></div>
+                  {can('finance.accounts.manage') && <Button size="sm" variant="ghost" icon="edit" aria-label={`${p.name} düzenle`} onClick={() => setEditing(accounts.data?.find((a) => a.id === p.accountId) ?? null)} />}
+                  {accounts.data?.some((a) => a.id === p.accountId && !a.active) && <Badge>Pasif</Badge>}</div></Td>
                 <Td align="right" className="num">{tl(p.grossSales)}</Td><Td align="right" className="num text-danger">−{tl(p.commission)}</Td>
                 <Td align="right" className="num font-semibold">{tl(p.expectedNet)}</Td><Td align="right" className="num text-success">{tl(p.settled)}</Td>
                 <Td align="right" className="num font-semibold text-info">{tl(p.pending)}</Td>
@@ -50,13 +53,15 @@ export function PosAccountsPage() {
       <Card className="space-y-3">
         <CardHeader title="Banka hesapları" subtitle="Ekstre (CSV/Excel) yükleme ve otomatik eşleştirme Faz 2’de." />
         <div className="grid gap-3 md:grid-cols-3">{banks.map((b) => (
-          <div key={b.id} className="rounded-lg bg-surface-low p-4"><div className="text-table font-semibold">{b.name}</div><div className="num text-caption text-text-muted">{b.bankName} · {b.iban ?? '—'}</div><div className="num mt-2 text-section font-semibold">{tl(b.balance)}</div></div>
+          <div key={b.id} className="rounded-lg bg-surface-low p-4"><div className="flex items-start justify-between gap-2"><div className="text-table font-semibold">{b.name}</div>
+            <div className="flex items-center gap-1">{!b.active && <Badge>Pasif</Badge>}{can('finance.accounts.manage') && <Button size="sm" variant="ghost" icon="edit" aria-label={`${b.name} düzenle`} onClick={() => setEditing(b)} />}</div></div><div className="num text-caption text-text-muted">{b.bankName} · {b.iban ?? '—'}</div><div className="num mt-2 text-section font-semibold">{tl(b.balance)}</div></div>
         ))}</div>
       </Card>
       {settle && <ConfirmDialog open onClose={() => setSettle(null)} loading={m.isPending} onConfirm={() => m.mutate(settle)} title="POS valör geçişi"
         effect={<>{settle.name} hesabından <strong className="num">{tl(settle.dueToday)}</strong> {settle.linkedAccountName} hesabına aktarılacak.</>}
         reversible="Geri almak için ters yönde virman yapılır." confirmLabel="Bankaya aktar" />}
       {adding && <AccountDrawer accounts={accounts.data ?? []} defaultType={adding} onClose={() => setAdding(null)} />}
+      {editing && <AccountDrawer accounts={accounts.data ?? []} account={editing} onClose={() => setEditing(null)} />}
     </div>
   )
 }

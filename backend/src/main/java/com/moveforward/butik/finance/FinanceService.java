@@ -92,13 +92,19 @@ public class FinanceService {
     @Transactional
     public void updateAccount(UUID id, SaveAccount r) {
         AccountRow old = account(id);
+        if (r.name() != null && r.name().isBlank()) {
+            throw ApiException.badRequest("VALIDATION", "Hesap adı zorunludur.");
+        }
+        if (r.linkedAccountId() != null && !"BANK".equals(account(r.linkedAccountId()).type())) {
+            throw ApiException.badRequest("VALIDATION", "Bağlı hesap bir banka hesabı olmalıdır.");
+        }
         jdbc.sql("""
                         UPDATE finance_accounts SET name = coalesce(:name, name), bank_name = :bank, iban = :iban,
                                commission_rate = coalesce(:com, commission_rate), value_days = coalesce(:vd, value_days),
                                linked_account_id = coalesce(:link, linked_account_id), active = coalesce(:active, active),
                                version = version + 1
                         WHERE id = :id""")
-                .param("name", r.name()).param("bank", r.bankName()).param("iban", r.iban())
+                .param("name", r.name() == null ? null : r.name().trim()).param("bank", r.bankName()).param("iban", r.iban())
                 .param("com", r.commissionRate()).param("vd", r.valueDays()).param("link", r.linkedAccountId())
                 .param("active", r.active()).param("id", id).update();
         audit.log("finance", "ACCOUNT_UPDATED", "FinanceAccount", id, old, r);

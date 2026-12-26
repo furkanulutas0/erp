@@ -18,6 +18,7 @@ export function FinancePage() {
   const pos = useQuery({ queryKey: ['pos-receivables'], queryFn: () => api.get<PosReceivable[]>('/finance/pos-receivables') })
   const [dialog, setDialog] = useState<'IN' | 'OUT' | 'TRANSFER' | 'ACCOUNT' | null>(null)
   useEffect(() => { const i = params.get('islem'); if (i === 'IN' || i === 'OUT' || i === 'TRANSFER') { setDialog(i); setParams({}, { replace: true }) } }, [params, setParams])
+  const [editing, setEditing] = useState<Account | null>(null)
   const list = accounts.data ?? []
   const sumType = (t: Account['type']) => list.filter((a) => a.type === t).reduce((a, x) => a + Number(x.balance ?? 0), 0)
   const cash = sumType('CASH'), bank = sumType('BANK'), posPending = sumType('POS'), cc = sumType('CREDIT_CARD')
@@ -55,7 +56,10 @@ export function FinancePage() {
                 <div><Badge tone={a.type === 'CASH' ? 'success' : a.type === 'BANK' ? 'primary' : 'info'} icon={accountTypeIcon[a.type]}>{accountTypeLabel[a.type]}</Badge>
                   <div className="mt-2 text-card font-semibold">{a.name}</div>
                   <div className="num text-caption text-text-muted">{a.type === 'POS' ? `Valör: ${a.valueDays} gün · %${Number(a.commissionRate)} kom. → ${a.linkedAccountName ?? '—'}` : a.iban ? `${a.iban.slice(0, 14)}…` : a.bankName ?? 'Nakit'}</div></div>
-                {!a.active && <Badge>Pasif</Badge>}
+                <div className="flex items-center gap-1">
+                  {!a.active && <Badge>Pasif</Badge>}
+                  {can('finance.accounts.manage') && <Button size="sm" variant="ghost" icon="edit" aria-label={`${a.name} düzenle`} onClick={() => setEditing(a)} />}
+                </div>
               </div>
               <div>
                 <div className={cx('num text-[22px] font-semibold', Number(a.balance) < 0 && 'text-danger')}>{tl(a.balance)}</div>
@@ -111,6 +115,7 @@ export function FinancePage() {
       {(dialog === 'IN' || dialog === 'OUT') && <ManualMovement direction={dialog} accounts={list} onClose={() => setDialog(null)} />}
       {dialog === 'TRANSFER' && <TransferModal accounts={list} onClose={() => setDialog(null)} />}
       {dialog === 'ACCOUNT' && <AccountDrawer accounts={list} onClose={() => setDialog(null)} />}
+      {editing && <AccountDrawer accounts={list} account={editing} onClose={() => setEditing(null)} />}
     </div>
   )
 }
@@ -166,23 +171,30 @@ function TransferModal({ accounts, onClose }: { accounts: Account[]; onClose: ()
   )
 }
 
-export function AccountDrawer({ accounts, onClose, defaultType = 'BANK' }: { accounts: Account[]; onClose: () => void; defaultType?: Account['type'] }) {
+export function AccountDrawer({ accounts, onClose, defaultType = 'BANK', account }: { accounts: Account[]; onClose: () => void; defaultType?: Account['type']; account?: Account }) {
   const qc = useQueryClient()
   const toast = useToast()
-  const [f, setF] = useState({ type: defaultType as string, name: '', bankName: '', iban: '', commissionRate: '', valueDays: '1', linkedAccountId: '', openingBalance: '' })
+  const [f, setF] = useState({
+    type: (account?.type ?? defaultType) as string, name: account?.name ?? '', bankName: account?.bankName ?? '', iban: account?.iban ?? '',
+    commissionRate: account ? String(Number(account.commissionRate ?? 0)) : '', valueDays: String(account?.valueDays ?? 1),
+    linkedAccountId: account?.linkedAccountId ?? '', openingBalance: '', active: account?.active ?? true,
+  })
   const banks = accounts.filter((a) => a.type === 'BANK')
   const m = useMutation({
-    mutationFn: () => api.post('/finance/accounts', {
-      ...f, commissionRate: f.commissionRate ? Number(f.commissionRate) : null, valueDays: Number(f.valueDays || 0),
-      linkedAccountId: f.linkedAccountId || null, openingBalance: f.openingBalance ? Number(f.openingBalance) : null,
-    }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['accounts'] }); qc.invalidateQueries({ queryKey: ['pos-receivables'] }); toast('Hesap eklendi.'); onClose() },
+    mutationFn: () => {
+      const body = {
+        ...f, commissionRate: f.commissionRate ? Number(f.commissionRate) : account ? 0 : null, valueDays: Number(f.valueDays || 0),
+        linkedAccountId: f.linkedAccountId || null, openingBalance: f.openingBalance ? Number(f.openingBalance) : null,
+      }
+      return account ? api.patch(`/finance/accounts/${account.id}`, body) : api.post('/finance/accounts', body)
+    },
+    onSuccess: () => { qc.invalidateQueries(); toast(account ? 'Hesap güncellendi.' : 'Hesap eklendi.'); onClose() },
     onError: (e) => toast((e as Error).message, 'error'),
   })
   return (
-    <Drawer open onClose={onClose} title="Yeni finans hesabı" footer={<><Button variant="ghost" onClick={onClose}>Vazgeç</Button><Button variant="primary" loading={m.isPending} onClick={() => m.mutate()}>Kaydet</Button></>}>
+    <Drawer open onClose={onClose} title={account ? 'Hesabı düzenle' : 'Yeni finans hesabı'} footer={<><Button variant="ghost" onClick={onClose}>Vazgeç</Button><Button variant="primary" loading={m.isPending} onClick={() => m.mutate()}>Kaydet</Button></>}>
       <div className="space-y-4">
-        <Field label="Hesap türü"><Select value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{Object.entries(accountTypeLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
+        <Field label="Hesap türü"><Select value={f.type} disabled={!!account} onChange={(e) => setF({ ...f, type: e.target.value })}>{Object.entries(accountTypeLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
         <Field label="Hesap adı" required><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder={f.type === 'POS' ? 'Garanti POS' : f.type === 'CASH' ? 'Merkez kasa' : 'İş Bankası vadesiz TL'} /></Field>
         {f.type !== 'CASH' && <Field label="Banka"><Input value={f.bankName} onChange={(e) => setF({ ...f, bankName: e.target.value })} /></Field>}
         {f.type === 'BANK' && <Field label="IBAN"><Input value={f.iban} onChange={(e) => setF({ ...f, iban: e.target.value.toUpperCase() })} placeholder="TR00 0000 …" /></Field>}
@@ -193,7 +205,11 @@ export function AccountDrawer({ accounts, onClose, defaultType = 'BANK' }: { acc
           </div>
           <Field label="Bağlı banka hesabı" required><Select value={f.linkedAccountId} onChange={(e) => setF({ ...f, linkedAccountId: e.target.value })}><option value="">Seçiniz</option>{banks.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>
         </>}
-        {f.type !== 'POS' && <Field label="Açılış bakiyesi" hint="Mevcut bakiyeyi açılış hareketi olarak kaydeder."><Input prefix="₺" type="number" step="0.01" value={f.openingBalance} onChange={(e) => setF({ ...f, openingBalance: e.target.value })} /></Field>}
+        {!account && f.type !== 'POS' && <Field label="Açılış bakiyesi" hint="Mevcut bakiyeyi açılış hareketi olarak kaydeder."><Input prefix="₺" type="number" step="0.01" value={f.openingBalance} onChange={(e) => setF({ ...f, openingBalance: e.target.value })} /></Field>}
+        {account && <>
+          <label className="flex items-center gap-2 text-table"><input type="checkbox" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} />Hesap aktif</label>
+          {f.type === 'POS' && <p className="text-caption text-text-muted">Komisyon, kartlı satışta müşterinin ödediği tutara eklenir. Komisyon ve valör değişikliği yalnızca yeni satışlara uygulanır.</p>}
+        </>}
       </div>
     </Drawer>
   )

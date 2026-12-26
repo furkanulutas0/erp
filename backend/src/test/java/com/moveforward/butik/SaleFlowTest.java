@@ -48,8 +48,8 @@ class SaleFlowTest extends ApiTestBase {
                 .retrieve().toEntity(Map.class);
         assertThat(sale.getStatusCode().value()).isEqualTo(200);
         Map s = (Map) sale.getBody().get("sale");
-        assertThat(new BigDecimal(s.get("total").toString())).isEqualByComparingTo("2000");
-        assertThat(new BigDecimal(s.get("commission").toString())).isEqualByComparingTo("20");
+        assertThat(new BigDecimal(s.get("total").toString())).isEqualByComparingTo("2020"); // kartla ödenen 1000'e %2 eklenir
+        assertThat(new BigDecimal(s.get("commission").toString())).isEqualByComparingTo("20.40"); // banka komisyonu çekilen 1020 üzerinden
 
         // aynı clientUuid tekrar gönderilirse ikinci satış yazılmaz (idempotent)
         Map again = api.post().uri("/sales").contentType(MediaType.APPLICATION_JSON).body(saleBody).retrieve().body(Map.class);
@@ -60,9 +60,9 @@ class SaleFlowTest extends ApiTestBase {
         Map after = api.get().uri("/products/" + product.get("id")).retrieve().body(Map.class);
         assertThat(((Map) ((List) after.get("variants")).get(0)).get("onHand")).isEqualTo(3);
 
-        // POS'ta brüt 1000 − komisyon 20 = 980 beklenen alacak
+        // POS'ta brüt 1020 − komisyon 20,40 = 999,60 beklenen alacak
         List<Map> recv = api.get().uri("/finance/pos-receivables").retrieve().body(List.class);
-        assertThat(new BigDecimal(recv.get(0).get("pending").toString())).isEqualByComparingTo("980");
+        assertThat(new BigDecimal(recv.get(0).get("pending").toString())).isEqualByComparingTo("999.60");
 
         // vardiya: beklenen nakit 200 + 1000 = 1200; 1190 sayıldı → fark −10, sahip yetkisiyle kapanır
         Map summary = api.get().uri("/shifts/" + shift.get("id") + "/summary").retrieve().body(Map.class);
@@ -76,6 +76,33 @@ class SaleFlowTest extends ApiTestBase {
         List<Map> accounts = api.get().uri("/finance/accounts").retrieve().body(List.class);
         Map cash = accounts.stream().filter(a -> "CASH".equals(a.get("type"))).findFirst().orElseThrow();
         assertThat(new BigDecimal(cash.get("balance").toString())).isEqualByComparingTo("990");
+    }
+
+    @Test
+    void bankAndPosAccountsCanBeEdited() {
+        RestClient api = client(register("Düzenleme Butik"));
+        Map bank = api.post().uri("/finance/accounts").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("type", "BANK", "name", "Banka")).retrieve().body(Map.class);
+        Map pos = api.post().uri("/finance/accounts").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("type", "POS", "name", "POS 1", "commissionRate", 2, "valueDays", 1,
+                        "linkedAccountId", bank.get("id"))).retrieve().body(Map.class);
+        String path = "/finance/accounts/" + pos.get("id");
+
+        assertThat(api.patch().uri(path).contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("name", "Yeni POS", "commissionRate", 3, "valueDays", 2, "active", false))
+                .retrieve().toBodilessEntity().getStatusCode().value()).isEqualTo(200);
+        Map updated = api.get().uri(path).retrieve().body(Map.class);
+        assertThat(updated.get("name")).isEqualTo("Yeni POS");
+        assertThat(new BigDecimal(updated.get("commissionRate").toString())).isEqualByComparingTo("3");
+        assertThat(updated.get("valueDays")).isEqualTo(2);
+        assertThat(updated.get("linkedAccountId")).isEqualTo(bank.get("id"));
+        assertThat(updated.get("active")).isEqualTo(false);
+
+        // boş ad ve banka olmayan bağlı hesap reddedilir
+        for (Map body : List.of(Map.of("name", " "), Map.of("linkedAccountId", pos.get("id")))) {
+            assertThat(api.patch().uri(path).contentType(MediaType.APPLICATION_JSON).body(body)
+                    .retrieve().toBodilessEntity().getStatusCode().value()).isEqualTo(400);
+        }
     }
 
     @Test

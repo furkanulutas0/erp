@@ -83,3 +83,8 @@ export const accountTypeLabel: Record<string, string> = {
 export const accountTypeIcon: Record<string, string> = {
   CASH: 'point_of_sale', BANK: 'account_balance', POS: 'credit_card', CREDIT_CARD: 'credit_score',
 }
+
+/** Kartla ödemede tutarın üstüne eklenen POS komisyonu. Kuruş üzerinden, sunucuyla aynı yuvarlama. */
+export const posSurcharge = (amount: number, rate: number) => Math.round((Math.round(amount * 100) * Math.round(rate * 1000)) / 100000) / 100
+/** Satış toplamının ürünler dışında kalan kısmı (POS komisyonu). */
+export const saleSurcharge = (s: { total: number; subtotal: number; discountTotal: number }) => Math.round((Number(s.total) - Number(s.subtotal) + Number(s.discountTotal)) * 100) / 100

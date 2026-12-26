@@ -5,7 +5,7 @@ import { api, ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { byKind, useAccounts, useTerms } from '../lib/hooks'
 import type { PosProduct, PosVariant, SaleDetail, Settings, Shift, ShiftSummary } from '../lib/types'
-import { dateTime, paymentMethodIcon, paymentMethodLabel, time, tl, uuid, variantLabel } from '../lib/format'
+import { dateTime, paymentMethodIcon, paymentMethodLabel, posSurcharge, saleSurcharge, time, tl, uuid, variantLabel } from '../lib/format'
 import { useOnline } from '../lib/useOnline'
 import { Badge, Button, Card, EmptyState, Field, Icon, IconButton, Input, ProductThumb, Select, Skeleton, Textarea, cx } from '../components/ui'
 import { Drawer, Modal, useToast } from '../components/overlay'
@@ -371,6 +371,8 @@ function PaymentModal({ cart, total, onClose, onDone }: { cart: Cart; total: num
   const remaining = Math.round((total - paid) * 100) / 100
   const cash = rows.find((r) => r.method === 'CASH')
   const change = cash && Number(cash.tendered) > Number(cash.amount) ? Number(cash.tendered) - Number(cash.amount) : 0
+  const surchargeOf = (r: PayRow) => r.method === 'CARD' ? posSurcharge(Number(r.amount || 0), Number(pos.find((a) => a.id === r.accountId)?.commissionRate ?? 0)) : 0
+  const surcharge = rows.reduce((a, r) => a + surchargeOf(r), 0)
   const setRow = (id: string, p: Partial<PayRow>) => setRows((rs) => rs.map((r) => r.id === id ? { ...r, ...p } : r))
   const pick = (method: PayRow['method']) => {
     // tek ödeme: yöntemi değiştir; parçalı ödemede kalan tutar için yeni satır
@@ -397,7 +399,7 @@ function PaymentModal({ cart, total, onClose, onDone }: { cart: Cart; total: num
   const valid = remaining === 0 && rows.every((r) => Number(r.amount) > 0 && (r.method === 'CASH' || r.accountId)) && (!approval.needed || (approval.email && approval.pin))
 
   return (
-    <Modal open onClose={onClose} size="lg" title={<span className="flex items-center gap-3">Ödeme <span className="num text-primary">{tl(total)}</span></span>}
+    <Modal open onClose={onClose} size="lg" title={<span className="flex items-center gap-3">Ödeme <span className="num text-primary">{tl(total + surcharge)}</span>{surcharge > 0 && <span className="num text-caption font-normal text-text-secondary">Ürünler {tl(total)} + POS komisyonu {tl(surcharge)}</span>}</span>}
       footer={<><Button variant="ghost" size="lg" onClick={onClose}>Sepete dön</Button>
         <Button variant="primary" size="xl" icon="task_alt" loading={m.isPending} disabled={!valid} onClick={() => m.mutate()}>Satışı Tamamla</Button></>}>
       <div className="space-y-5">
@@ -422,6 +424,10 @@ function PaymentModal({ cart, total, onClose, onDone }: { cart: Cart; total: num
               {r.method === 'CARD' && <Field label="POS cihazı" className="col-span-5 md:col-span-4"><Select className="h-11" value={r.accountId} onChange={(e) => setRow(r.id, { accountId: e.target.value })}>{pos.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select></Field>}
               {r.method === 'TRANSFER' && <Field label="Banka hesabı" className="col-span-5 md:col-span-4"><Select className="h-11" value={r.accountId} onChange={(e) => setRow(r.id, { accountId: e.target.value })}>{banks.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select></Field>}
               <div className="col-span-2 flex justify-end md:pb-1">{rows.length > 1 && <IconButton icon="delete" label="Ödeme satırını sil" className="h-10 w-10" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))} />}</div>
+              {surchargeOf(r) > 0 && <div className="col-span-12 flex items-center justify-between rounded-lg bg-info-soft px-3 py-2 text-table text-info">
+                <span>POS komisyonu <span className="num">+{tl(surchargeOf(r))}</span></span>
+                <span className="font-semibold">Karttan çekilecek: <span className="num text-section font-bold">{tl(Number(r.amount) + surchargeOf(r))}</span></span>
+              </div>}
             </div>
           ))}
         </div>
@@ -465,7 +471,7 @@ function SaleCompleted({ sale, onNew }: { sale: SaleDetail; onNew: () => void })
   const online = useOnline()
   const change = sale.payments.reduce((a, p) => a + (p.tendered ? Number(p.tendered) - Number(p.amount) : 0), 0)
   const text = [`${user?.tenantName} — Bilgi Fişi`, `${s.no} · ${dateTime(s.soldAt)}`, ...sale.lines.map((l) => `${l.qty}× ${l.productName} (${l.variantLabel}) ${tl(l.lineTotal)}`),
-    s.discountTotal > 0 ? `İndirim: −${tl(s.discountTotal)}` : '', `Toplam: ${tl(s.total)}`, 'Bu belge bilgi fişidir, mali değeri yoktur.'].filter(Boolean).join('\n')
+    s.discountTotal > 0 ? `İndirim: −${tl(s.discountTotal)}` : '', saleSurcharge(s) > 0 ? `POS komisyonu: ${tl(saleSurcharge(s))}` : '', `Toplam: ${tl(s.total)}`, 'Bu belge bilgi fişidir, mali değeri yoktur.'].filter(Boolean).join('\n')
   useEffect(() => { const onKey = (e: KeyboardEvent) => e.key === 'Enter' && onNew(); window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey) }, [onNew])
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-6">
@@ -474,6 +480,7 @@ function SaleCompleted({ sale, onNew }: { sale: SaleDetail; onNew: () => void })
         <div><h1 className="text-page font-semibold">Satış tamamlandı</h1><p className="num mt-1 text-body text-text-secondary">{s.no} · {dateTime(s.soldAt)} · Misafir müşteri</p></div>
         <div className="num text-[40px] leading-none font-bold text-primary">{tl(s.total)}</div>
         <div className="space-y-1.5 rounded-xl bg-surface-secondary p-4 text-left text-table">
+          {saleSurcharge(s) > 0 && <div className="flex justify-between border-b border-border pb-1.5 text-text-secondary"><span>Toplama dahil POS komisyonu</span><span className="num">{tl(saleSurcharge(s))}</span></div>}
           {sale.payments.map((p) => <div key={p.id} className="flex justify-between"><span className="flex items-center gap-2"><Icon name={paymentMethodIcon[p.method] ?? 'payments'} className="text-[16px] text-text-secondary" />{paymentMethodLabel[p.method]}{p.method === 'CARD' && ` · ${p.accountName}`}</span><span className="num font-semibold">{tl(p.amount)}</span></div>)}
           {change > 0 && <div className="flex justify-between border-t border-border pt-1.5 font-semibold text-primary"><span>Para üstü</span><span className="num">{tl(change)}</span></div>}
         </div>
@@ -506,6 +513,7 @@ export function Receipt({ sale, tenant, footer }: { sale: SaleDetail; tenant: st
       ))}
       <div className="my-1 border-t border-dashed border-black" />
       {s.discountTotal > 0 && <div className="flex justify-between"><span>İndirim</span><span>−{tl(s.discountTotal)}</span></div>}
+      {saleSurcharge(s) > 0 && <div className="flex justify-between"><span>POS komisyonu</span><span>{tl(saleSurcharge(s))}</span></div>}
       <div className="flex justify-between font-bold"><span>TOPLAM</span><span>{tl(s.total)}</span></div>
       <div className="flex justify-between"><span>KDV (dahil)</span><span>{tl(s.vatTotal)}</span></div>
       {sale.payments.map((p) => <div key={p.id} className="flex justify-between"><span>{paymentMethodLabel[p.method]}</span><span>{tl(p.amount)}</span></div>)}

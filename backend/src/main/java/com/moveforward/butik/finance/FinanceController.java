@@ -36,7 +36,7 @@ public class FinanceController {
         if (!CurrentUser.get().can("finance.view")) {
             // kasiyer yalnızca ödeme alırken hesap adlarını görür, bakiyeleri görmez
             return all.stream().filter(FinanceService.AccountRow::active)
-                    .map(a -> new FinanceService.AccountRow(a.id(), a.type(), a.name(), a.bankName(), null, null, 0,
+                    .map(a -> new FinanceService.AccountRow(a.id(), a.type(), a.name(), a.bankName(), null, a.commissionRate(), 0,
                             null, null, true, null, null, null, null)).toList();
         }
         return all;

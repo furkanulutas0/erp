@@ -177,8 +177,15 @@ public class SaleService {
             if ("CASH".equals(p.method()) && tendered != null && tendered.compareTo(amount) < 0) {
                 throw ApiException.badRequest("VALIDATION", "Alınan nakit, nakit ödeme tutarından az olamaz.");
             }
-            BigDecimal commission = "CARD".equals(p.method()) ? Money.percentOf(amount, acc.commissionRate()) : Money.ZERO;
-            pays.add(new Pay(p.method(), amount, tendered, acc, commission,
+            // İstekteki tutar ürün bedelinin payıdır; kartta POS komisyonu bunun üstüne eklenip karttan çekilir.
+            // Bankanın komisyonu da çekilen tutarın tamamı üzerinden hesaplanır.
+            BigDecimal charged = amount;
+            BigDecimal commission = Money.ZERO;
+            if ("CARD".equals(p.method())) {
+                charged = amount.add(Money.percentOf(amount, acc.commissionRate()));
+                commission = Money.percentOf(charged, acc.commissionRate());
+            }
+            pays.add(new Pay(p.method(), charged, tendered, acc, commission,
                     p.installments() == null ? 1 : Math.max(1, p.installments())));
             paid = paid.add(amount);
         }
@@ -186,6 +193,9 @@ public class SaleService {
             throw ApiException.badRequest("PAYMENT_MISMATCH",
                     "Ödeme toplamı (" + paid + ") satış tutarıyla (" + total + ") eşleşmiyor.");
         }
+
+        BigDecimal productTotal = total;
+        total = pays.stream().map(Pay::amount).reduce(Money.ZERO, BigDecimal::add);
 
         // --- KDV ve maliyet (sepet indirimi satırlara orantılı dağıtılır)
         BigDecimal vatTotal = BigDecimal.ZERO;
@@ -195,6 +205,10 @@ public class SaleService {
                     : cartDiscount.multiply(l.total()).divide(afterLines, 2, RoundingMode.HALF_UP);
             vatTotal = vatTotal.add(Money.vatIncluded(l.total().subtract(share), l.v().vatRate()));
             costTotal = costTotal.add(l.v().avgCost().multiply(BigDecimal.valueOf(l.qty())));
+        }
+        // POS farkı da satış bedelidir: KDV'si ürünlerle aynı oranda artar.
+        if (total.compareTo(productTotal) != 0) {
+            vatTotal = vatTotal.multiply(total).divide(productTotal, 2, RoundingMode.HALF_UP);
         }
         BigDecimal commissionTotal = pays.stream().map(Pay::commission).reduce(BigDecimal.ZERO, BigDecimal::add);
 

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import type { AuditRow, SaleDetail, Settings } from '../lib/types'
-import { dateTime, paymentMethodIcon, paymentMethodLabel, tl } from '../lib/format'
+import { dateTime, paymentMethodIcon, paymentMethodLabel, tl, saleSurcharge } from '../lib/format'
 import { Badge, Button, Card, EmptyState, ErrorState, Icon, PageHeader, Skeleton, StatusBadge, Table, Tabs, Td, Th } from '../components/ui'
 import { Receipt } from './PosPage'
 
@@ -35,7 +35,7 @@ export function SaleDetailPage() {
         {tab === 'overview' && (
           <div className="grid gap-4 md:grid-cols-4">
             <Card><div className="text-caption text-text-secondary uppercase">Toplam</div><div className="num mt-1 text-section font-semibold text-primary">{tl(s.total)}</div><div className="text-caption text-text-muted">KDV dahil · KDV {tl(s.vatTotal)}</div></Card>
-            <Card><div className="text-caption text-text-secondary uppercase">Ara toplam / indirim</div><div className="num mt-1 text-section font-semibold">{tl(s.subtotal)}</div><div className="num text-caption text-success">{s.discountTotal > 0 ? `−${tl(s.discountTotal)} indirim` : 'İndirim yok'}</div></Card>
+            <Card><div className="text-caption text-text-secondary uppercase">Ara toplam / indirim</div><div className="num mt-1 text-section font-semibold">{tl(s.subtotal)}</div><div className="num text-caption text-success">{s.discountTotal > 0 ? `−${tl(s.discountTotal)} indirim` : 'İndirim yok'}{saleSurcharge(s) > 0 && ` · +${tl(saleSurcharge(s))} POS komisyonu`}</div></Card>
             {cost ? <Card><div className="text-caption text-text-secondary uppercase">Brüt kâr</div><div className="num mt-1 text-section font-semibold">{tl(Number(s.total) - Number(s.vatTotal) - Number(s.costTotal) - Number(s.commission ?? 0))}</div><div className="text-caption text-text-muted">KDV hariç − maliyet {tl(s.costTotal)} − komisyon {tl(s.commission)}</div></Card>
               : <Card><div className="text-caption text-text-secondary uppercase">Ürün</div><div className="num mt-1 text-section font-semibold">{s.itemCount} adet</div></Card>}
             <Card><div className="text-caption text-text-secondary uppercase">Müşteri / Belge</div><div className="mt-1 text-section font-semibold">Misafir</div><div className="text-caption text-text-muted">Resmi belge: {s.documentNo ?? 'girilmedi'}{s.approvedByName ? ` · İndirim onayı: ${s.approvedByName}` : ''}</div></Card>
